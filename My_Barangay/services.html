@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services &amp; Contact — Barangay Bag-ong Lapasan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf1e2;
+    --cream-deep:#f5e1bf;
+    --ink:#2c2318;
+    --ink-soft:#5f5240;
+    --gold:#d9721c;
+    --gold-deep:#a8530f;
+    --yellow:#eeae1c;
+    --green:#3f4a34;
+    --line:#ecdcbd;
+    --line-soft:#f2e6c9;
+    --white:#fffdf8;
+    --flag-blue:#0a3d91;
+    --flag-red:#c8102e;
+    --shadow-sm: 0 1px 2px rgba(44,35,24,.06), 0 1px 1px rgba(44,35,24,.04);
+    --shadow-md: 0 8px 24px -8px rgba(44,35,24,.16), 0 2px 6px -2px rgba(44,35,24,.09);
+    --shadow-lg: 0 24px 48px -16px rgba(44,35,24,.24), 0 4px 12px -4px rgba(44,35,24,.11);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;background:var(--cream);}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'EB Garamond', serif;
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+
+  /* ---------- AMBIENT BACKGROUND (logo-inspired) ---------- */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(560px 420px at 8% -6%, rgba(217,114,28,.16), transparent 60%),
+      radial-gradient(620px 460px at 108% 6%, rgba(238,174,28,.16), transparent 60%),
+      radial-gradient(680px 520px at 96% 92%, rgba(217,114,28,.10), transparent 60%),
+      radial-gradient(520px 420px at -4% 88%, rgba(238,174,28,.10), transparent 60%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 48px;
+    max-width:1280px;margin:0 auto;
+    position:sticky;top:0;z-index:30;
+    background:rgba(245,240,229,.82);
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  header::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg, var(--gold), var(--yellow));
+    opacity:.9;
+  }
+  body{border-top:6px solid var(--ink);}
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    letter-spacing:.02em;
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand .seal{width:42px;height:42px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(44,42,34,.15));}
+  nav ul{list-style:none;display:flex;gap:8px;}
+  nav a{
+    font-size:16px;color:var(--ink-soft);
+    position:relative;padding:8px 14px;border-radius:20px;
+    transition:color .2s ease, background .2s ease;
+  }
+  nav a:hover{color:var(--ink);background:var(--cream-deep);}
+  nav a.active{color:var(--ink);font-weight:600;background:var(--white);box-shadow:var(--shadow-sm);}
+  .nav-toggle{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:var(--ink);padding:6px;border-radius:8px;}
+  .nav-toggle:hover{background:var(--cream-deep);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:100px 0;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;gap:24px;flex-wrap:wrap;
+  }
+  .section-head .label{
+    font-style:italic;color:var(--gold-deep);font-size:17px;margin-bottom:10px;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .section-head .label::before{content:"";width:22px;height:1px;background:var(--gold-deep);display:inline-block;}
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:44px;letter-spacing:-.01em;
+  }
+  .section-head p{max-width:40ch;color:var(--ink-soft);font-size:17px;}
+
+  /* ---------- PAGE BANNER (interior pages) ---------- */
+  .page-banner{
+    position:relative;height:280px;margin-top:28px;
+    border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);
+  }
+  .page-banner img{width:100%;height:100%;object-fit:cover;display:block;}
+  .page-banner::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(120deg, rgba(217,114,28,.38) 0%, rgba(238,174,28,.14) 55%, rgba(168,83,15,.22) 100%),
+      linear-gradient(0deg, rgba(44,35,24,.60) 0%, rgba(44,35,24,0) 62%);
+  }
+  .page-banner-label{
+    position:absolute;left:36px;bottom:26px;color:var(--cream);z-index:1;
+    font-family:'Fraunces',serif;font-style:italic;font-size:24px;
+  }
+  @media (max-width:920px){
+    .page-banner{height:170px;margin-top:20px;}
+    .page-banner-label{font-size:17px;left:20px;bottom:16px;}
+  }
+
+  /* ---------- PAGE TRANSITIONS ---------- */
+  /* Every page gently fades + rises in on load. No overlay, no delay
+     before navigating — clicking a link goes straight there, the new
+     page just eases in once it arrives. */
+  @keyframes pageFadeIn{ from{opacity:0;transform:translateY(-28px);} to{opacity:1;transform:translateY(0);} }
+  body{animation:pageFadeIn .55s cubic-bezier(.22,.68,.36,1) both;}
+  @media (prefers-reduced-motion: reduce){
+    body{animation:none;}
+  }
+
+  .subhead{
+    font-family:'Fraunces',serif;font-weight:500;font-style:italic;
+    font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:28px;
+  }
+
+  /* ---------- SERVICES LIST ---------- */
+  .service-list{display:flex;flex-direction:column;gap:14px;}
+  .service{
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:flex-start;
+    padding:26px 28px;background:var(--white);border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .service:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+  .service .icon{
+    width:44px;height:44px;border-radius:50%;background:var(--cream-deep);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    color:var(--gold-deep);
+  }
+  .service .icon svg{width:22px;height:22px;}
+  .service h4{font-family:'Fraunces',serif;font-size:19px;font-weight:500;margin-bottom:4px;}
+  .service p{color:var(--ink-soft);font-size:15.5px;}
+
+  /* ---------- CONTACT CARD ---------- */
+  .contact-card{
+    background:var(--white);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);padding:40px 38px;
+  }
+  .contact-card h3{font-family:'Fraunces',serif;font-weight:500;font-size:26px;margin-bottom:22px;}
+  .contact-row{
+    display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;
+  }
+  .contact-row:last-of-type{margin-bottom:0;}
+  .contact-row .icon{
+    width:38px;height:38px;border-radius:50%;background:var(--cream-deep);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    color:var(--gold-deep);
+  }
+  .contact-row .icon svg{width:18px;height:18px;}
+  .contact-row .label{font-style:italic;color:var(--gold-deep);font-size:14px;margin-bottom:2px;}
+  .contact-row .value{color:var(--ink);font-size:16.5px;}
+  .contact-row .value a{border-bottom:1px solid var(--line);}
+  .contact-row .value a:hover{color:var(--gold-deep);border-color:var(--gold-deep);}
+  .hours-table{width:100%;margin-top:4px;}
+  .hours-table tr{border-bottom:1px dashed var(--line);}
+  .hours-table tr:last-child{border-bottom:none;}
+  .hours-table td{padding:8px 0;font-size:16px;color:var(--ink-soft);}
+  .hours-table td:last-child{text-align:right;color:var(--ink);font-family:'Fraunces',serif;font-style:italic;}
+
+  .hotline-list{display:flex;flex-direction:column;gap:14px;}
+  .hotline{
+    display:grid;grid-template-columns:2fr 1fr auto;gap:20px;align-items:center;
+    padding:24px 28px;background:var(--white);border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .hotline:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+  .hotline .name{font-family:'Fraunces',serif;font-size:22px;font-weight:500;}
+  .hotline .desc{color:var(--ink-soft);font-size:16px;}
+  .hotline .number{
+    font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--gold-deep);
+    justify-self:end;
+  }
+  .hotline-note{
+    margin-top:30px;color:var(--ink-soft);font-size:16px;font-style:italic;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    background:var(--ink);color:var(--cream);padding:80px 0 40px;
+    border-top:6px solid var(--gold-deep);
+  }
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;}
+  .foot-links li{margin-bottom:0;}
+  .foot-links a{color:#d8d2c1;transition:color .2s ease;}
+  .foot-links a:hover{color:var(--gold);}
+  footer h2{font-family:'Fraunces',serif;font-weight:500;font-size:38px;margin-bottom:16px;}
+  footer .lede{color:#cfc8b4;}
+  footer h4{font-family:'Fraunces',serif;font-weight:500;font-size:18px;margin-bottom:16px;color:var(--gold);}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:10px;color:#d8d2c1;font-size:16px;}
+  footer a.fb{
+    display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+    color:var(--cream);font-style:italic;border-bottom:1px solid var(--gold);padding-bottom:4px;
+    transition:gap .2s ease, color .2s ease;
+  }
+  footer a.fb:hover{gap:16px;color:var(--gold);}
+  .foot-bottom{
+    margin-top:64px;padding-top:24px;border-top:1px solid #4a4636;
+    display:flex;justify-content:space-between;color:#8f8974;font-size:14px;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    header{padding:20px 24px;}
+    nav ul{display:none;}
+    .nav-toggle{display:block;}
+    .wrap{padding:0 24px;}
+    .foot-grid{grid-template-columns:1fr;gap:36px;}
+    .hotline{grid-template-columns:1fr;text-align:left;padding:22px 24px;}
+    .hotline .number{justify-self:start;}
+    section{padding:64px 0;}
+    .section-head h2{font-size:36px;}
+    .services-grid{grid-template-columns:1fr !important;}
+  }
+  @media (max-width:920px) and (min-width:0px){
+    section, header{max-width:100%;}
+  }
+
+  ::selection{background:var(--gold-deep);color:var(--white);}
+  :focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;">
+    <img src="images/logo.png" class="seal" alt="Barangay Bag-ong Lapasan Seal">
+    Bag-ong Lapasan
+    </a>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="officials.html">Officials</a></li>
+      <li><a href="tourist-spots.html">Tourist Spots</a></li>
+      <li><a href="festivals.html">Festivals &amp; Events</a></li>
+      <li><a href="schools.html">Schools</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" aria-label="menu">&#9776;</button>
+</header>
+
+<div class="wrap"><div class="page-banner"><img src="images/overview.jpg" alt="Barangay Bag-ong Lapasan Hall"><span class="page-banner-label">Here to serve Bag-ong Lapasan</span></div></div>
+
+<section id="services" style="border-top:none;padding-top:70px;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label">What we offer</span>
+        <h2>Barangay Services</h2>
+      </div>
+      <p>Common documents and assistance available at the Barangay Hall of Bag-ong Lapasan.</p>
+    </div>
+
+    <div class="service-list">
+      <div class="service">
+        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div>
+          <h4>Barangay Clearance</h4>
+          <p>Issued for employment, business permits, and other personal requirements.</p>
+        </div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div>
+          <h4>Certificate of Residency</h4>
+          <p>Proof of residency within Barangay Bag-ong Lapasan for school, work, or legal use.</p>
+        </div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div>
+          <h4>Indigency Certificate</h4>
+          <p>For residents applying for financial or medical assistance from government or private programs.</p>
+        </div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div>
+          <h4>Barangay Business Permit</h4>
+          <p>Required for small businesses and sari-sari stores operating within the barangay.</p>
+        </div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div>
+          <h4>Katarungang Pambarangay (Lupon)</h4>
+          <p>Mediation and settlement of minor disputes between residents before they reach the courts.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px;color:var(--ink-soft);font-size:15px;font-style:italic;">To add or remove a service, copy or delete one of the rows above — each just needs an icon, title, and short description.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact-details">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label">Get in touch</span>
+        <h2>Contact &amp; Office Hours</h2>
+      </div>
+      <p>Reach the Barangay Hall of Bag-ong Lapasan for concerns, requests, or to follow our announcements.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;" class="services-grid">
+      <div class="contact-card">
+        <h3>Office Hours</h3>
+        <table class="hours-table">
+          <tr><td>Monday &ndash; Friday</td><td>8:00 AM &ndash; 5:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM &ndash; 12:00 PM</td></tr>
+          <tr><td>Sunday &amp; Holidays</td><td>Closed</td></tr>
+        </table>
+
+        <div style="margin-top:32px;">
+          <div class="contact-row">
+            <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <div class="label">Office Number</div>
+              <div class="value">0965 400 9928<span style="color:var(--ink-soft);font-size:14px;"></span></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" style="display:none;"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg></div>
+            <div>
+              <div class="label">Email</div>
+              <div class="value" style="font-style:italic;color:var(--ink-soft);">bagonglapasan@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/><path d="M12 18h.01"/></svg></div>
+            <div>
+              <div class="label">Facebook Page</div>
+              <div class="value"><a href="https://www.facebook.com/radyovahvah" target="_blank" rel="noopener">facebook.com/radyovahvah</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hotlines" style="scroll-margin-top:110px;">
+        <span class="subhead">Emergency Hotlines</span>
+        <div class="hotline-list">
+          <div class="hotline">
+            <div>
+              <div class="name">Barangay Tanod</div>
+              <div class="desc">Peace and order concerns</div>
+            </div>
+            <div></div>
+            <div class="number">0917 140 9503</div>
+          </div>
+          <div class="hotline">
+            <div>
+              <div class="name">Social Services</div>
+              <div class="desc">Assistance and welfare programs</div>
+            </div>
+            <div></div>
+            <div class="number">0965 400 9928</div>
+          </div>
+          <div class="hotline">
+            <div>
+              <div class="name">BDRRMO</div>
+              <div class="desc">Disaster risk reduction &amp; response</div>
+            </div>
+            <div></div>
+            <div class="number">0916 216 2703</div>
+          </div>
+          <div class="hotline">
+            <div>
+              <div class="name">Fire Station</div>
+              <div class="desc">Fire emergencies</div>
+            </div>
+            <div></div>
+            <div class="number">0971 821 022 / 911</div>
+          </div>
+        </div>
+        <p class="hotline-note">Save these numbers to your phone — in an emergency, every second counts.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:60px;">
+      <span class="subhead">Find Us</span>
+      <div style="border:1px solid var(--line);overflow:hidden;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);">
+        <iframe
+          src="https://www.google.com/maps?q=8.4831,124.6648&z=16&output=embed"
+          width="100%" height="320" style="border:0;display:block;"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Map of Barangay Bag-ong Lapasan Hall, Cagayan de Oro City">
+        </iframe>
+      </div>
+      <p style="margin-top:16px;color:var(--ink-soft);font-size:15px;font-style:italic;">Map location is approximate. Verify the exact barangay hall location before visiting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <img src="images/logo.png" alt="Barangay Bag-ong Lapasan Seal" style="width:36px;height:36px;object-fit:contain;">
+        <h2 style="font-size:26px;margin-bottom:0;">Barangay Bag-ong Lapasan</h2>
+      </div>
+      <p class="lede">Cagayan de Oro City &mdash; community by heart, service by duty.</p>
+      <a class="fb" href="https://www.facebook.com/radyovahvah" target="_blank" rel="noopener">Visit our Facebook Page &rarr;</a>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="foot-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="officials.html">Officials</a></li>
+        <li><a href="tourist-spots.html">Tourist Spots</a></li>
+        <li><a href="festivals.html">Festivals &amp; Events</a></li>
+        <li><a href="schools.html">Schools</a></li>
+        <li><a href="services.html">Services</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; 2026 Barangay Bag-ong Lapasan</span>
+    <span>Made for the community</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => {
+    const open = navUl.style.display === 'flex';
+    navUl.style.display = open ? 'none' : 'flex';
+    navUl.style.flexDirection = 'column';
+    navUl.style.position = 'absolute';
+    navUl.style.top = '84px';
+    navUl.style.right = '24px';
+    navUl.style.background = '#fffdf8';
+    navUl.style.border = '1px solid #d8cfb8';
+    navUl.style.padding = '18px 26px';
+    navUl.style.gap = '16px';
+    navUl.style.zIndex = '20';
+  });
+
+  // Gently glide down on arrival so more of the page shows right away
+  if (!window.location.hash) {
+    setTimeout(() => {
+      window.scrollTo({ top: window.innerHeight * 0.45, behavior: 'smooth' });
+    }, 400);
+  }
+
+
+
+</script>
+
+</body>
+</html>
